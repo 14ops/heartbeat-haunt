@@ -24,7 +24,7 @@ The scary part is that the game uses your own body against you. The more scared 
 
 ## Code
 
-https://github.com/[YOUR GITHUB]/heartbeat-haunt
+https://github.com/14ops/heartbeat-haunt
 
 ## How It Responds to Human Signals
 
