@@ -1,0 +1,18 @@
+{
+  "name": "heartbeat-haunt",
+  "version": "0.1.0",
+  "description": "A night-shift horror game that hears your heartbeat through your webcam (Presage SmartSpectra)",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "sim": "node server.mjs --sim",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@smartspectra/node-sdk": "^3.5.0"
+  }
+}

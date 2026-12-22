@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heartbeat Haunt</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+
+    <section id="consent" class="screen active">
+      <h1>Heartbeat Haunt</h1>
+      <p class="lead">Night shift. Empty building. Something walks the hall toward your office.<br>
+        It can't see you. <strong>It hears your heart.</strong></p>
+      <div class="card">
+        <h2>Before you play</h2>
+        <ul>
+          <li>The game uses your webcam to read your pulse and breathing with Presage SmartSpectra.</li>
+          <li>The camera turns on only when you press the button below, and off when you close the game.</li>
+          <li>The game saves nothing: no video, no pictures, no numbers. Your pulse lives in memory for this one night.</li>
+          <li>This is a game, not a medical device. Don't use it to check your health.</li>
+        </ul>
+        <p class="small" id="mode-note"></p>
+        <button id="agree" class="big">I agree, turn on the camera</button>
+      </div>
+      <p class="small">How it plays: a calm heart keeps it slow. A racing heart, talking, or leaving the
+        camera's view brings it closer. When it reaches your door, hold <kbd>Space</kbd> to shine the
+        flashlight. Survive until 6 AM.</p>
+    </section>
+
+    <section id="calibrate" class="screen">
+      <h2>Sit still and breathe normally</h2>
+      <p>Learning your resting heart rate so the game is fair to you.</p>
+      <div class="big-number"><span id="cal-pulse">--</span><small> bpm</small></div>
+      <div class="bar"><div id="cal-bar"></div></div>
+      <p class="hint" id="cal-hint"></p>
+    </section>
+
+    <section id="night" class="screen">
+      <div class="hud">
+        <div><span class="label">Time</span><span id="clock">12 AM</span></div>
+        <div><span class="label">Heart</span><span id="pulse">--</span> bpm
+          <span class="small" id="baseline"></span></div>
+        <div><span class="label">Breathing</span><span id="breath">--</span>/min</div>
+        <div><span class="label">Battery</span><span id="battery">100</span>%</div>
+      </div>
+      <canvas id="hall" width="960" height="540" aria-label="The hallway"></canvas>
+      <div class="status-row">
+        <span id="status">It's quiet.</span>
+        <span class="hint" id="night-hint"></span>
+      </div>
+      <canvas id="monitor" width="960" height="90" aria-label="Your heartbeat"></canvas>
+      <button id="light-btn" class="light">Hold for flashlight (Space)</button>
+    </section>
+
+    <section id="end" class="screen">
+      <h2 id="end-title"></h2>
+      <p id="end-text"></p>
+      <div class="stats" id="end-stats"></div>
+      <canvas id="night-chart" width="800" height="200" aria-label="Your heart rate during the night"></canvas>
+      <div class="card breathe-card">
+        <h3>Come back down</h3>
+        <div class="breather"><div id="breather-dot"></div></div>
+        <p id="breathe-cue">Breathe in for 4...</p>
+        <p class="small">Your heart now: <span id="end-pulse">--</span> bpm (resting was <span id="end-base">--</span>)</p>
+      </div>
+      <button id="again" class="big">Play another night</button>
+    </section>
+
+    <aside id="sim-panel" hidden>
+      <strong>Sim mode</strong> (no camera)
+      <span><kbd>&uarr;</kbd>/<kbd>&darr;</kbd> heart rate</span>
+      <span><kbd>T</kbd> talk</span>
+      <span><kbd>F</kbd> leave the camera</span>
+      <span><kbd>B</kbd> slow breathing</span>
+    </aside>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
