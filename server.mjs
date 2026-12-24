@@ -9,6 +9,7 @@
 
 import { randomBytes } from 'node:crypto';
 import { createServer } from 'node:http';
+import { realpathSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -158,6 +159,21 @@ async function main() {
   process.on('SIGTERM', shutdown);
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === normalize(process.argv[1])) {
+// Run main() only when started as `node server.mjs`, not when tests import this file.
+// Windows can report the same path with a different drive-letter case, so compare
+// real paths, ignoring case there.
+export function isEntry(argv1 = process.argv[1], self = fileURLToPath(import.meta.url),
+  platform = process.platform) {
+  if (!argv1) return false;
+  try {
+    const a = realpathSync(argv1);
+    const b = realpathSync(self);
+    return platform === 'win32' ? a.toLowerCase() === b.toLowerCase() : a === b;
+  } catch {
+    return false;
+  }
+}
+
+if (isEntry()) {
   main();
 }

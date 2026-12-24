@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { request } from 'node:http';
-import { createApp, parseArgs } from '../server.mjs';
+import { fileURLToPath } from 'node:url';
+import { createApp, isEntry, parseArgs } from '../server.mjs';
 import { SimSource } from '../signals.mjs';
 
 function call(port, path, { method = 'GET', headers = {}, body, host } = {}) {
@@ -82,4 +83,12 @@ test('sim controls need the token and sim mode', async () => {
     const res = await call(port, '/sim', { method: 'POST', body: '{}', headers: { 'X-Haunt-Token': 'tok' } });
     assert.equal(res.status, 409);
   }, 'camera');
+});
+
+test('isEntry matches the started file, ignoring case on Windows', () => {
+  const self = fileURLToPath(new URL('../server.mjs', import.meta.url));
+  assert.equal(isEntry(self, self, 'linux'), true);
+  assert.equal(isEntry(undefined, self, 'linux'), false);
+  assert.equal(isEntry('/no/such/file.mjs', self, 'linux'), false);
+  assert.equal(isEntry(fileURLToPath(import.meta.url), self, 'linux'), false);
 });
